@@ -103,13 +103,15 @@ console.log(roundedResult);
 
 //? Comparison operators in JavaScript are used to compare values and return a Boolean result (true or false).
 
-/*? Equal (==): Checks if two values are equal, performing type coercion if necessary.
- console.log(5 == 5);
-*/
+//? Equal (==): Checks if two values are equal, performing type coercion if necessary.
+// console.log(5 == "5");//outputs true because the string "5" is coerced to a number before comparison.
+// console.log(Hello == "Hello"); // throw error because Hello is not defined. It should be in quotes like "Hello" == "Hello" which will return true.
+//similrly Hello == "hello" will return false because it is case sensitive.
 //? Strict Equal (===):
-/* Checks if two values are equal without performing type coercion.
-console.log(5 === "5");
-*/
+// Checks if two values are equal without performing type coercion.
+
+//  console.log(5 === "5");
+
 //? Not Equal (!=   👉 ! =):
 // Checks if two values are not equal, performing type coercion if necessary.
 // console.log(5 != "5");

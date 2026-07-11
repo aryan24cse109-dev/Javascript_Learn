@@ -36,7 +36,7 @@ if(temperature > 30) {
 // If the person is younger than 18, not a citizen, or not registered to vote, display a message saying they are not eligible to vote.
 // If the person is 18 or older but not a citizen, display a message saying they are not eligible due to citizenship status.
 // If the person is 18 or older, a citizen, but not registered to vote, display a message saying they are not eligible due to registration status.
-// Extended voting eligibility checker with additional conditions
+// Extended voting eligibility checker with  additional conditions
 /*
 let age = 20;
 let Citizen = "American";
@@ -96,7 +96,7 @@ if(isPrime){
     console.log("Num is Prime Number");
 }
 else{
-    console.log("No is not Prime");
+    console.log("No is not Consecutive  Number");
 }
 
 
@@ -147,10 +147,10 @@ console.log("Num is Positive Number");
 //! Write a JavaScript switch statement that takes a variable areaOfShapes representing different shapes, and based on its value, calculates and logs the area of the corresponding shape. Consider three shapes: 'Rectangle,' 'Circle,' and 'Square.' For 'Rectangle,' use variables a and b as the sides; for 'Circle,' use a variable r as the radius; and for 'Square,' use variable a as the side length. If the provided shape is not recognized, log a message saying, 'Sorry the shape is not available.' Test your switch statement with areaOfShapes set to 'Square' and sides a and b set to 5 and 10, respectively. Ensure that the correct area (25 in this case) is logged to the console.
 
 /*
-var shape = "Square";
+var shape = "Circle";
 var a = 5;
 var b = 10;
-var r = 7;
+var r = 89;
 
 switch(shape){
 case "Circle":
@@ -191,10 +191,9 @@ break;
 /*
 let num=5;
 let i=1;
-
 while(i<=10){
-   j= num*i ;
-    console.log("5 * " + i + "=",j=num*i);
+    var j=num*i;
+    console.log(num + " * " + i + " = " + j);
     i++;
 }
 */
@@ -271,12 +270,11 @@ console.log(sum); // if you use console outside semibracket then as console outs
 */
 //! Generating a Times Table:🧑‍💻
 //! Example 3: Generating a times table of 5 with a for loop.
- 
-/*
+/* 
 let i=1;
 for(var num=5; i<=10;i++){
     var j=num*i;
-    console.log("5 * " + i + "=" , j);
+    console.log(num + " * " + i + " = " , j);
 }
 */
 //! Homework ➡️ JavaScript program to print table for given number (8,9,12,15) using for Loop?
@@ -311,3 +309,66 @@ for(var i=1; i<=5; i++){
 }
 
 */
+
+// 3: Drawing Patterns with Asterrisks(Pyramid Pattern):
+/*
+var rows=5;
+for(var i=1; i<=rows; i++){
+    var pattern="";
+    for(var j=1; j<=i; j++){
+        pattern += " * ";
+    }
+    console.log(pattern);
+}
+*/
+
+// Pyramid Pattern Code explaination:
+// The outer loop (i) controls the number of rows in the pyramid, while the inner loop (j) controls the number of asterisks printed in each row. The pattern variable accumulates the asterisks for each row, and console.log(pattern) prints the accumulated pattern for that row. As i increases, more asterisks are added to the pattern, creating a pyramid shape.
+
+//Working code of pyramid pattern explain:
+// As in code you can see we set the initial value of i=1 and the condition is i<=rows which means it will run until i is less than or equal to 5. In each iteration of the outer loop, we initialize an empty string pattern. The inner loop runs from j=1 to j<=i, which means it will print asterisks equal to the current value of i. In each iteration of the inner loop, we concatenate " * " to the pattern string. After the inner loop completes, we print the accumulated pattern for that row using console.log(pattern). As i increases with each iteration of the outer loop, more asterisks are added to the pattern, resulting in a pyramid shape when printed.
+
+//Pyramid Pattern With Spaces Code explaination:
+// The outer loop (i) controls the number of rows in the pyramid, while the first inner loop (j) adds spaces before the asterisks to center-align them. The second inner loop (k) adds the asterisks for each row. The pattern variable accumulates both spaces and asterisks for each row, and console.log(pattern) prints the accumulated pattern for that row. As i increases, more asterisks are added, and fewer spaces are printed, creating a centered pyramid shape.
+
+//Pyramid Pattern With Spaces Code:
+/*
+var rows=5;
+for(var i=1; i<=rows; i++){
+var pattern="";
+for (var j=1; j<=rows-i; j++){
+    pattern += " ";
+}
+for(var k=1; k<=2*i-1; k++){
+    pattern += " * ";
+}
+console.log(pattern);
+}
+*/
+
+
+// working code of pyramid pattern with spaces explaination:
+// In this code, we have an outer loop (i) that controls the number of rows in the pyramid. The first inner loop (j) adds spaces before the asterisks to center-align them. The second inner loop (k) adds the asterisks for each row. The pattern variable accumulates both spaces and asterisks for each row, and console.log(pattern) prints the accumulated pattern for that row. As i increases, more asterisks are added, and fewer spaces are printed, creating a centered pyramid shape.
+//As we can see in the code, we set the initial value of i=1 and the condition is i<=rows which means it will run until i is less than or equal to 5. In each iteration of the outer loop, we initialize an empty string pattern. The first inner loop runs from j=1 to j<=rows-i, which means it will print spaces equal to the difference between the total number of rows and the current row number (i). The second inner loop runs from k=1 to k<=2*i-1, which means it will print asterisks equal to 2 times the current row number minus 1. After both inner loops complete, we print the accumulated pattern for that row using console.log(pattern). As i increases with each iteration of the outer loop, more asterisks are added, and fewer spaces are printed, resulting in a centered pyramid shape when printed.
+
+
+//4: Drawing Patterns with Asterisks (Inverted Right Angle Triangle Pattern):
+
+//working code:
+/*
+var rows=5;
+for(var i=rows; i>=1; i--){
+    var pattern="";
+    for(var j=1; j<=rows-i; j++){
+        pattern += " ";
+    }
+    for(var k=1; k<=2*i-1; k++){
+        pattern += " * ";
+    }
+    console.log(pattern);
+}
+*/
+
+//working code explaination:
+// In this code, we have an outer loop (i) that controls the number of rows in the inverted right-angle triangle pattern. The first inner loop (j) adds spaces before the asterisks to align them properly. The second inner loop (k) adds the asterisks for each row. The pattern variable accumulates both spaces and asterisks for each row, and console.log(pattern) prints the accumulated pattern for that row. As i decreases, fewer asterisks are added, and more spaces are printed, creating an inverted right-angle triangle shape.
+//As in this we set the initial value of i=rows (5) and the condition is i>=1 which means it will run until i is greater than or equal to 1. In each iteration of the outer loop, we initialize an empty string pattern. The first inner loop runs from j=1 to j<=rows-i, which means it will print spaces equal to the difference between the total number of rows and the current row number (i). The second inner loop runs from k=1 to k<=2*i-1, which means it will print asterisks equal to 2 times the current row number minus 1. After both inner loops complete, we print the accumulated pattern for that row using console.log(pattern). As i decreases with each iteration of the outer loop, fewer asterisks are added, and more spaces are printed, resulting in an inverted right-angle triangle shape when printed.

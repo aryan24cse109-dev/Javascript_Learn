@@ -67,13 +67,15 @@ console.log(sum(5, 10)); // Calling the function
 //! Write a JavaScript program that defines a function called greet to welcome individuals to the Thapa Technical JS Course. The function should take a name parameter and output the message "Hello [name], Welcome to Thapa Technical JS Course". Call the function twice, once with the argument "vinod" and once with the argument "ram".
 
 
-
+/*
 function greet(username) {
     console.log(`Hello ${username}, Welcome to Thapa Technical JS Course`);
 }
 
 greet("vinod");
 greet("ram");
+
+*/
 
 //! 1. Write a function to find the sum of two numbers with parameters.
 
@@ -82,10 +84,33 @@ greet("ram");
 //* ==============================
 //? A function expression is a way to define a function as part of an expression. It can be either named or anonymous. If it's named, it becomes a named function expression.
 
+//Function Expression Example:
+/*
+var result = function add(a, b) {
+    return a + b;
+};
+result(5, 10);
+//here add is a named function expression, and it can be called using the variable result. The function can also be anonymous, in which case it doesn't have a name and can only be called using the variable it's assigned to.
+*/
 //* ==============================
 //*  Anonymous Function
 //* =============================
 //? An anonymous function is a function without a name. It can be created using either a function expression or a function declaration without a specified name.
+
+//example of an anonymous function using a function expression:
+/* 
+var result = function (a, b) {
+return a + b;
+};
+result(5, 10); // Calling the anonymous function using the variable result
+
+//here we does not specifed the function name like add in the previous example, making it an anonymous function. It can only be called using the variable result.and if we does not create it a function expression using variable name and write just like :
+// function (a, b) {
+return a + b;
+};
+sum(5, 10); // This will throw an error because the function is anonymous and cannot be called directly without a name or variable reference.
+
+*/
 
 //* ==============================
 //*  Return Keyword
@@ -113,6 +138,46 @@ greet("ram");
 
 //! Question 1: Calculator Function
 //! Write a JavaScript function calculator that takes two numbers and an operator as parameters and returns the result of the operation. The function should support addition, subtraction, multiplication, and division.
+
+
+function calculator(num1, num2, operator) {
+    let result;
+    switch(operator){
+case '+':
+return result = num1 + num2;
+
+case '-':
+    if(num2 >= num1){
+        return result ="this is not possible because 2nd number is greater than 1st number" ;
+    } 
+    else{
+return result = num1 - num2;
+    }
+
+    case '*':
+return result = num1 * num2;
+
+case '/':
+    if(num2 === 0){
+        return result = "this is not possible because 2nd number is 0" ;
+    }else{
+return result = num1 / num2;
+}
+
+case '%':
+    if(num2 === 0){
+        return result = "this is not possible because 2nd number is 0" ;
+    }else{
+return result = num1 % num2;
+}
+    }
+}
+
+console.log(calculator(10, 5, '+')); // 15
+console.log(calculator(10, 5, '-')); // 5
+console.log(calculator(10, 5, '*')); // 50
+console.log(calculator(10, 5, '/')); // 2
+console.log(calculator(10, 5, '%')); // 0
 
 //! Reverse a String:
 //! Write a function to reverse a given string without using built-in reverse methods.
