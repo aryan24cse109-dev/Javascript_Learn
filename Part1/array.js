@@ -47,14 +47,15 @@
 //* ============================================
 //?👉 Array Traversal / Iterating Over Arrays
 
-// const fruits = ["apple", "banana", "orange" , "mango" , "grapes", "kiwi", "watermelon", "pineapple", "papaya", "pear"];
+const fruits = ["apple", "banana", "orange" , "mango" , "grapes", "kiwi", "watermelon", "pineapple", "papaya", "pear"];
 //? 1: for of loop , also known as iterable
 //* for...of Loop: The for...of loop is used to iterate over the values of an iterable object, such as arrays, strings, or other iterable objects.
 // for(let items of fruits){
-//    console.log(items);
+//    console.log(items); 
 // }
+//output: here we will get all items of the array one by one as it iterate over the array and return each item in the array.
 
-//for loop codes :
+//for  loop codes :
 
 // for(let items = 0; items < fruits.length; items++){
 //     console.log(fruits[items]);
@@ -78,12 +79,12 @@
 // }); // ouput: By this we get item and their index number and repeat for each element of the array.
 // fruits.forEach(function (item, index, array) {
 //     console.log(array);
-// });//output: By this we get the whole array and it repeat as the total number of elements in the array.
+// }); //output: By this we get the whole array and it repeat as the total number of elements in the array.
 
 
 // lets create a function in for each method:
 // const myForEachArr= fruits.forEach(function (item, index, array) {
-//     console.log(item, index);
+//      console.log(item, index);
 // });
 // console.log(myForEachArr); //output: here for each method console item with index no as it define in curly brackets but when we console the whole function it will return undefined because for each method does not return anything. It just iterate over the array and perform the operation defined in the function.
 
@@ -114,22 +115,32 @@
 // Answers:
 // // with forEach method
 // const numbers =[1, 2, 3, 4, 5];
-// numbers.forEach((currElement) => {
-//     console.log(currElement * 2);
+// const cnumbers = numbers.forEach((currElement) => {
+//     currElement *= 2; 
+//     console.log(currElement); // Output: 2, 4, 6, 8, 10
 // });
+// console.log(cnumbers); 
+
+//foEach method does not return anything so it will return undefined also it can not generate a new array with transformed elements . Its just iterate over the array and perform the operation defined in the function .
+//if you try to console the cnumbers in bracket itself then it will return error as cnumbers in not defined .
+
 
 // // with map method
+// const numbers =[1, 2, 3, 4, 5];
 // const newnumbersArr = numbers.map((currElement) => {
-//     return currElement * 2;
+//     currElement *= 2;
+//     return currElement;
 // });
 // console.log(newnumbersArr);
 // console.log(numbers);
 
+//here ,map method return a new array with transformed elements and it does not change the original array. It just iterate over the array and perform the operation defined in the function and return a new array with transformed elements.
+// if we use console the currElemeny in bracket instead of return then it will return undefined at place of all elements in new array you ocnsole outside the bracket of map function .
 
 
 //* ==========================================================================
 //*  How to Insert, Add, Replace and Delete Elements in Array(CRUD) - p1
-//* ==========================================================================
+//* =========================================================================
 
 //? 👉 How to Insert, Add, Replace and Delete Elements in Array(CRUD)
 // const fruits = ["apple", "banana", "orange" , "mango" , "grapes", "kiwi", "watermelon", "pineapple", "papaya", "pear"];
@@ -177,6 +188,9 @@
 
 // const months = ["Jan", "march", "April", "June", "July"];
 // months.splice(1, 1, "March");  
+// months.splice(3,1);
+// months.splice(months.length, 0, "Dec");
+// months.splice(1, 0, "Feb");
 // console.log(months); 
 
 //* =========================================
@@ -196,9 +210,9 @@
 // const result1 =numbers.indexOf(10); // returns -1
 // console.log(result1);
 // //? 2: lastIndexOf Method: The lastIndexOf() method of Array instances returns the last index at which a given element can be found in the array, or -1 if it is not present. The array is searched backwards, starting at fromIndex.
-
+// const numbers = [1, 2, 3, 6, 4, 5, 6, 7, 8,  8, 9];
 // result2=numbers.lastIndexOf(6); // returns 5
-//  result3=numbers.lastIndexOf(6,8); 
+//  result3=numbers.lastIndexOf(8); 
 // console.log(result2);
 // console.log(result3);//output: 6, here we use 8 as fromIndex so it will search the element 6 from index no 8 to 0 and return the last index of 6 which is 6.
 // //? 3: The includes method checks whether an array includes a certain element, returning true or false.
@@ -245,27 +259,39 @@
 // console.log(result2); //output: [3, 4, 5, 6, 7, 8, 9], here it will return a new array with all elements greater than 2.
 
 // UseCase: In E-commerce website when we want to Remove or delete any product from addToCart page.
-//! Ex. le'ts say user wants to delete value 6.
+// ! Ex. le'ts say user wants to delete value 6.
 // let value = 6;
- const numbers = [1, 2, 3, 4, 6, 5, 6, 7, 8, 9];
+//  const numbers = [1, 2, 3, 4, 6, 5, 6, 7, 8, 9];
 
- const result=numbers.filter((currElement) => {
-        return currElement !== 6;
- });
- console.log(result);
+//  const result=numbers.filter((currElement) => {
+//         return currElement !== 6;
+//  });
+//  console.log(result);
 
 // Practice time
 // !Example 2: Filtering Products by Price
+//Answer:
 // const products = [
 //   { name: "Laptop", price: 1200 },
 //   { name: "Phone", price: 800 },
 //   { name: "Tablet", price: 300 },
 //   { name: "Smartwatch", price: 150 },
 // ];
-// Filter products with a price less than or equal to 500
+// // Filter products with a price less than or equal to 500
+
+// const affordableProducts = products.filter((product) => { return product.price <= 500 });
+// console.log(affordableProducts);
 
 // //! Filter unique values
-// const numbers = [1, 2, 3, 4, 6, 5, 6, 7, 8, 9];
+//  const numbers = [1, 2, 3, 4, 6, 5, 6, 7, 8, 9];
+// //answer:
+// const uniqueNumbers = numbers.filter((currElement,Index,arr) => {
+//     return arr.indexOf(currElement)===Index;
+//     //here we use indexof method to check if the current element`s index is the same as the first occurence of that element in the array.If they are the same , it means the element is unique and should be included in the array while if they are different, it means the element is a duplicate and should be excluded from the new array.
+// });
+// console.log(uniqueNumbers); //output: [1, 2, 3, 4, 6, 5, 7, 8, 9], here it will return a new array with all unique elements from the original array.
+    
+
 
 //* =========================================
 //*  How to Sort and Compare an Array
@@ -290,9 +316,24 @@
 // map() does not change the original array.
 
 // Original array of numbers
-// const numbers = [1, 2, 3, 4, 5];
-
+        //  const numbers = [1, 2, 3, 4, 5];
+        //  const squaredNumbers = numbers.map((currElement) => {
+        //     currElement*= currElement; // Square the current element
+        // return currElement; // Return the squared value
+        //  });
+ // console.log(squaredNumbers); // Output: [1, 4, 9, 16, 25]
 // Using map to square each number and create a new array
+
+
+
+// ques . write a program where you  have an array of names and you want to create a new array with MR. tag with each name using map method.
+
+// answer:
+// const names = ["John", "Alice", "Bob", "Eve"];
+// const mrNames = names.map((currElement) => {
+//     return `MR. ${currElement}`; // Add "Mr." prefix to each name
+// });
+// console.log(mrNames);
 
 //? Reduce method
 // The reduce method in JavaScript is used to accumulate or reduce an array to a single value. It iterates over the elements of an array and applies a callback function to each element, updating an accumulator value with the result. The reduce method takes a callback function as its first argument and an optional initial value for the accumulator as the second argument.
@@ -301,6 +342,20 @@
 //   // Your logic here
 //   // Return the updated accumulator value
 // }, initialValue);
+
+
+// ques : Write  a JS function that calcukates the total price of items in a shopping cart . The function should take an array of item prices as input and return the total price !!!!
+
+
+// answer:
+
+const price=[200,300,400,7999,453];
+const totalprice=price.reduce((accumulator,currentvalue)=>{
+    return accumulator+currentvalue;
+}, 0);
+
+console.log(totalprice); // Output: 9352, here it will return the total price of all items in the shopping cart by adding each item price to the accumulator starting from 0.
+
 
 // callback: A function that is called once for each element in the array.
 // accumulator: The accumulated result of the previous iterations.

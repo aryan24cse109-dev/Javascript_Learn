@@ -13,21 +13,21 @@
 // //? 1st show what var can do
 
 //? ex2: with the help of let keyword
-// let name = "thapa";
+// let name = "aryan";
 
-// if (true) {
-//   name = "vinod";
-//   console.log(name);
-// }
+if (true) {
+  name = "agarwal";
+  console.log(name);
+}
 
-// name = "technical";
-// console.log(name);
+name = "technical";
+console.log(name);
 
 //? ex2: with the help of let keyword
-// const name = "thapa";
+// const name = "aryan";
 
 // if (true) {
-//   const name = "vinod";
+//   const name = "agarwal";
 //   console.log(name);
 // }
 
@@ -147,7 +147,7 @@
 // Destructuring is a JavaScript expression that makes it possible to unpack values from arrays, or properties from objects, into distinct variables. That is, we can extract data from arrays and objects and assign them to variables.
 
 //? 1: Extracting specific elements:
-const numbers = [10, 20, 30];
+// const numbers = [10, 20, 30];
 // const first = numbers[0]; // Traditional way
 // const [first, second, third] = numbers;
 // console.log(second);
@@ -158,8 +158,8 @@ const numbers = [10, 20, 30];
 
 //! Interview Questions
 //! Write a program to swap two variables without using 3rd variable?
-let a = 10;
-let b = 30;
+// let a = 10;
+// let b = 30;
 // a=30, b=10
 //? Mostly will do using 3rd var
 // let c = b; //c=30
@@ -171,7 +171,7 @@ let b = 30;
 // console.log(a, b);
 
 //* Destructuring Objects:
-const user = { name: "Vinod", age: 30 };
+// const user = { name: "Vinod", age: 30 };
 // we will see the real life use of it in our main project of weather app
 
 //? Extracting properties:
@@ -227,12 +227,12 @@ const user = { name: "Vinod", age: 30 };
 // };
 
 //? with rest parameters
-const sum = (a, b, ...numbers) => {
-  //   console.log(typeof numbers);
-  return numbers.reduce((accum, curVal) => (accum = accum + curVal), 0);
-};
+// const sum = (a, b, ...numbers) => {
+//   //   console.log(typeof numbers);
+//   return numbers.reduce((accum, curVal) => (accum = accum + curVal), 0);
+// };
 
-console.log(sum(1, 2, 3, 4));
+// console.log(sum(1, 2, 3, 4));
 
 //TODO NOTE: A function definition can only have one rest parameter, and the rest parameter must be the last parameter in the function definition.
 // function wrong1(...one, ...wrong) {}
